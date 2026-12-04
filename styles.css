@@ -208,7 +208,10 @@ button, input, textarea { font: inherit; }
     position: absolute;
     inset: 0;
     z-index: -3;
-    background-image: url('https://images6.alphacoders.com/863/thumb-1920-863048.jpg');
+    background-image:
+        radial-gradient(circle at 78% 38%, rgba(44,230,230,.10), transparent 27%),
+        radial-gradient(circle at 72% 68%, rgba(215,255,50,.07), transparent 30%),
+        linear-gradient(135deg, #0c1722 0%, #101a24 48%, #080d14 100%);
     background-size: cover;
     background-position: center 40%;
     filter: saturate(.78) contrast(1.08);
