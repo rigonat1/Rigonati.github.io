@@ -1,325 +1,236 @@
 const typingTexts = [
-    'Desenvolvedor Full Stack',
-    'Web Developer',
-    'UI/UX Enthusiast',
-    'Problem Solver'
+    'Estudante de Ciência da Computação',
+    'Explorando Data Science',
+    'Python • SQL • Power BI',
+    'Construindo soluções orientadas por dados'
 ];
 
-let textIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typingSpeed = 100;
-const deletingSpeed = 50;
-const delayBetweenTexts = 2000;
+const typingElement = document.getElementById('typingText');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function typeText() {
-    const typingElement = document.getElementById('typingText');
-    const currentText = typingTexts[textIndex];
-    
-    if (!isDeleting) {
-        typingElement.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
-        
-        if (charIndex === currentText.length) {
-            isDeleting = true;
-            setTimeout(typeText, delayBetweenTexts);
-            return;
-        }
+if (typingElement) {
+    if (prefersReducedMotion) {
+        typingElement.textContent = typingTexts[0];
     } else {
-        typingElement.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-        
-        if (charIndex === 0) {
-            isDeleting = false;
-            textIndex = (textIndex + 1) % typingTexts.length;
+        let textIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeText() {
+            const currentText = typingTexts[textIndex];
+
+            if (!deleting) {
+                charIndex += 1;
+                typingElement.textContent = currentText.substring(0, charIndex);
+
+                if (charIndex >= currentText.length) {
+                    deleting = true;
+                    window.setTimeout(typeText, 1900);
+                    return;
+                }
+            } else {
+                charIndex -= 1;
+                typingElement.textContent = currentText.substring(0, charIndex);
+
+                if (charIndex <= 0) {
+                    deleting = false;
+                    textIndex = (textIndex + 1) % typingTexts.length;
+                }
+            }
+
+            window.setTimeout(typeText, deleting ? 38 : 75);
         }
+
+        typeText();
     }
-    
-    setTimeout(typeText, isDeleting ? deletingSpeed : typingSpeed);
 }
 
-// Iniciar animação de digitação
-document.addEventListener('DOMContentLoaded', () => {
-    typeText();
-});
-
-// Menu toggle para mobile
+// Menu responsivo
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    
-    // Animação do ícone hambúrguer
-    const spans = menuToggle.querySelectorAll('span');
-    if (navLinks.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-    } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-    }
-});
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
 
-// Fechar menu ao clicar em um link
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        const spans = menuToggle.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
+        const bars = menuToggle.querySelectorAll('span');
+        bars[0].style.transform = isOpen ? 'translateY(7px) rotate(45deg)' : '';
+        bars[1].style.opacity = isOpen ? '0' : '1';
+        bars[2].style.transform = isOpen ? 'translateY(-7px) rotate(-45deg)' : '';
     });
-});
 
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-let lastScroll = 0;
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-});
-
-// Animação das barras de habilidade
-const observerOptions = {
-    threshold: 0.5,
-    rootMargin: '0px'
-};
-
-const skillsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const progressBars = entry.target.querySelectorAll('.skill-progress');
-            progressBars.forEach(bar => {
-                const progress = bar.getAttribute('data-progress');
-                bar.style.width = progress + '%';
+    navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            navLinks.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+            menuToggle.querySelectorAll('span').forEach(function (bar) {
+                bar.style.transform = '';
+                bar.style.opacity = '1';
             });
-            skillsObserver.unobserve(entry.target);
-        }
+        });
     });
-}, observerOptions);
-
-const skillsSection = document.querySelector('.skills');
-if (skillsSection) {
-    skillsObserver.observe(skillsSection);
 }
 
-// Smooth scroll para links internos
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+// Efeito da navegação ao rolar
+const navbar = document.getElementById('navbar');
+
+function updateNavbar() {
+    if (navbar) {
+        navbar.classList.toggle('scrolled', window.scrollY > 35);
+    }
+}
+
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar();
+
+// Revelar elementos conforme entram na tela
+const revealElements = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(function (element) {
+        revealObserver.observe(element);
+    });
+} else {
+    revealElements.forEach(function (element) {
+        element.classList.add('visible');
+    });
+}
+
+// Animar indicadores de familiaridade das tecnologias
+const skillsSection = document.querySelector('.skills');
+
+if (skillsSection && 'IntersectionObserver' in window) {
+    const skillsObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-progress').forEach(function (bar) {
+                    const progress = Number(bar.getAttribute('data-progress')) || 0;
+                    bar.style.width = Math.max(0, Math.min(progress, 100)) + '%';
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    skillsObserver.observe(skillsSection);
+} else {
+    document.querySelectorAll('.skill-progress').forEach(function (bar) {
+        bar.style.width = (bar.getAttribute('data-progress') || '0') + '%';
+    });
+}
+
+// Rolagem suave para âncoras internas
+document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (event) {
+        const selector = anchor.getAttribute('href');
+        const target = selector ? document.querySelector(selector) : null;
+
         if (target) {
-            const offsetTop = target.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'start'
             });
         }
     });
 });
 
-// Animação de entrada para elementos
-const fadeInObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px'
-});
-
-// Aplicar animação de fade in aos cards de projeto
-document.addEventListener('DOMContentLoaded', () => {
-    const projectCards = document.querySelectorAll('.project-card');
-    projectCards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(30px)';
-        card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
-        fadeInObserver.observe(card);
-    });
-
-    // Aplicar animação aos skill cards
-    const skillCards = document.querySelectorAll('.skill-card');
-    skillCards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(30px)';
-        card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
-        fadeInObserver.observe(card);
-    });
-});
-
-// Formulário de contato
+// Formulário estático: prepara um e-mail no aplicativo padrão do visitante.
+// Não exibe uma confirmação falsa de envio pelo site.
 const contactForm = document.getElementById('contactForm');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Pegar valores do formulário
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData);
-    
-    // Aqui você pode adicionar a lógica para enviar o email
-    // Por exemplo, usando EmailJS ou um backend próprio
-    
-    // Simulação de envio
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    const originalText = submitButton.innerHTML;
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-    submitButton.disabled = true;
-    
-    setTimeout(() => {
-        submitButton.innerHTML = '<i class="fas fa-check"></i> Mensagem Enviada!';
-        contactForm.reset();
-        
-        setTimeout(() => {
-            submitButton.innerHTML = originalText;
-            submitButton.disabled = false;
-        }, 3000);
-    }, 2000);
-});
+if (contactForm) {
+    contactForm.addEventListener('submit', function (event) {
+        event.preventDefault();
 
-// Adicionar efeito parallax suave ao hero
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero-content');
-    if (hero) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-        hero.style.opacity = 1 - (scrolled / 600);
-    }
-});
-
-// Contador de animação para estatísticas (opcional)
-function animateCounter(element, start, end, duration) {
-    let startTimestamp = null;
-    const step = (timestamp) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        element.textContent = Math.floor(progress * (end - start) + start);
-        if (progress < 1) {
-            window.requestAnimationFrame(step);
+        if (!contactForm.reportValidity()) {
+            return;
         }
-    };
-    window.requestAnimationFrame(step);
-}
 
-// Adicionar efeito de cursor personalizado (opcional)
-const cursor = document.createElement('div');
-cursor.className = 'custom-cursor';
-document.body.appendChild(cursor);
+        const formData = new FormData(contactForm);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const subject = String(formData.get('subject') || '').trim();
+        const message = String(formData.get('message') || '').trim();
 
-let mouseX = 0;
-let mouseY = 0;
-let cursorX = 0;
-let cursorY = 0;
+        const body = [
+            'Olá, Victor!',
+            '',
+            message,
+            '',
+            '---',
+            'Nome: ' + name,
+            'E-mail para resposta: ' + email
+        ].join('\n');
 
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
+        const mailto = 'mailto:victorrbarbarescoctt@gmail.com'
+            + '?subject=' + encodeURIComponent(subject || 'Contato pelo portfólio')
+            + '&body=' + encodeURIComponent(body);
 
-function animateCursor() {
-    const speed = 0.2;
-    cursorX += (mouseX - cursorX) * speed;
-    cursorY += (mouseY - cursorY) * speed;
-    cursor.style.left = cursorX + 'px';
-    cursor.style.top = cursorY + 'px';
-    requestAnimationFrame(animateCursor);
-}
-
-animateCursor();
-
-// Adicionar classe hover aos elementos interativos
-const interactiveElements = document.querySelectorAll('a, button, .project-card');
-interactiveElements.forEach(element => {
-    element.addEventListener('mouseenter', () => {
-        cursor.style.transform = 'scale(1.5)';
+        window.location.href = mailto;
     });
-    element.addEventListener('mouseleave', () => {
-        cursor.style.transform = 'scale(1)';
-    });
-});
-
-// Detectar se o usuário prefere modo escuro
-if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    // Você pode adicionar lógica para tema escuro aqui
-    console.log('Usuário prefere modo escuro');
 }
 
-// Adicionar loading state inicial
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
+// Atualizar automaticamente o ano do rodapé
+const currentYear = document.getElementById('currentYear');
 
-// Easter egg: Konami Code
-let konamiCode = [];
+if (currentYear) {
+    currentYear.textContent = String(new Date().getFullYear());
+}
+
+// Easter egg: sequência Konami para ativar o modo operador
 const konamiPattern = [
     'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
     'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
     'b', 'a'
 ];
 
-document.addEventListener('keydown', (e) => {
-    konamiCode.push(e.key);
-    konamiCode = konamiCode.slice(-10);
-    
-    if (konamiCode.join(',') === konamiPattern.join(',')) {
-        // Easter egg ativado!
-        document.body.style.animation = 'rainbow 2s linear infinite';
-        setTimeout(() => {
-            document.body.style.animation = '';
-        }, 5000);
+let konamiInput = [];
+let toastTimeout;
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && navLinks && menuToggle) {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu');
+    }
+
+    konamiInput.push(event.key);
+    konamiInput = konamiInput.slice(-konamiPattern.length);
+
+    if (konamiInput.join('|').toLowerCase() === konamiPattern.join('|').toLowerCase()) {
+        document.body.classList.remove('glitch-mode');
+        void document.body.offsetWidth;
+        document.body.classList.add('glitch-mode');
+
+        const toast = document.getElementById('accessToast');
+        if (toast) {
+            toast.classList.add('show');
+            window.clearTimeout(toastTimeout);
+            toastTimeout = window.setTimeout(function () {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        window.setTimeout(function () {
+            document.body.classList.remove('glitch-mode');
+        }, 1300);
+
+        konamiInput = [];
     }
 });
 
-// Performance: Lazy loading para imagens
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                }
-                imageObserver.unobserve(img);
-            }
-        });
-    });
-
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// Adicionar animação de entrada para seções
-const sections = document.querySelectorAll('section');
-const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('section-visible');
-        }
-    });
-}, {
-    threshold: 0.15
-});
-
-sections.forEach(section => {
-    sectionObserver.observe(section);
-});
-
-console.log('%c🚀 Portfólio carregado com sucesso!', 'color: #6366f1; font-size: 20px; font-weight: bold;');
-console.log('%c👨‍💻 Desenvolvido com ❤️', 'color: #ec4899; font-size: 14px;');
+console.log('%cACCESS GRANTED // VICTOR_RIGONATI', 'color: #00ff9d; font-family: monospace; font-size: 16px; font-weight: bold;');
+console.log('%cSYSTEM ONLINE // DIGITAL PORTFOLIO', 'color: #8cffc7; font-family: monospace;');
