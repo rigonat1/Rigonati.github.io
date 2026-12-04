@@ -3,266 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050b09">
-    <meta name="description" content="Portfólio de Victor Rigonati Barbaresco — tecnologia, análise de dados, programação e Ciência da Computação.">
-    <meta name="color-scheme" content="dark">
-    <title>Victor Rigonati // Digital Portfolio</title>
+    <meta name="theme-color" content="#0b1018">
+    <meta name="description" content="Portfólio de Victor Rigonati Barbaresco — Ciência da Computação, dados e tecnologia.">
+    <title>Victor Rigonati — Digital Profile</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="ambient-grid" aria-hidden="true"></div>
-    <div class="scanlines" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
 
-    <nav class="navbar" id="navbar" aria-label="Navegação principal">
-        <div class="container nav-content">
-            <a href="#home" class="logo" aria-label="Voltar ao início">
-                <span class="logo-bracket">&lt;</span>VR<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
-                <span class="logo-caption">DIGITAL PROFILE</span>
+    <header class="site-header" id="navbar">
+        <div class="header-inner">
+            <a class="brand" href="#home" aria-label="Victor Rigonati — início">
+                <span class="brand-mark">V<span>R</span></span>
+                <span class="brand-name">VICTOR RIGONATI<small>PERSONAL NETWORK</small></span>
             </a>
 
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home"><span>01</span> Início</a></li>
-                <li><a href="#about"><span>02</span> Sobre</a></li>
-                <li><a href="#skills"><span>03</span> Habilidades</a></li>
-                <li><a href="#contact"><span>04</span> Contato</a></li>
-            </ul>
-            <div class="nav-status"><span class="status-dot"></span> SISTEMA ONLINE</div>
+            <nav aria-label="Navegação principal">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">INÍCIO</a></li>
+                    <li><a href="#about">SOBRE</a></li>
+                    <li><a href="#skills">SKILLS</a></li>
+                    <li><a href="#contact">CONTATO</a></li>
+                </ul>
+            </nav>
+
+            <div class="connection-status"><span class="status-light"></span> ONLINE</div>
         </div>
-    </nav>
+    </header>
 
     <main>
-        <section id="home" class="hero">
-            <div class="hero-noise" aria-hidden="true"></div>
-            <div class="container hero-container">
-                <div class="hero-content reveal">
-                    <div class="eyebrow"><span class="status-dot"></span> CONEXÃO ESTABELECIDA // IDENTIDADE VERIFICADA</div>
-                    <p class="hero-kicker">BEM-VINDO À MINHA REDE</p>
-                    <h1 class="hero-title">VICTOR <span class="highlight">RIGONATI</span><br><span class="hero-surname">BARBARESCO</span></h1>
-                    <div class="hero-subtitle">
-                        <span class="terminal-prefix">root@victor:~$</span>
-                        <span class="typing-text" id="typingText" aria-live="polite"></span><span class="typing-cursor" aria-hidden="true"></span>
+        <section class="hero" id="home">
+            <div class="hero-image" aria-hidden="true"></div>
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-content">
+                <div class="hero-meta">
+                    <span class="meta-line"></span>
+                    <span>USER PROFILE // 001</span>
+                    <span class="meta-divider">/</span>
+                    <span class="meta-online"><i></i> CONNECTION ACTIVE</span>
+                </div>
+
+                <p class="hero-pretitle">THE WORLD IS CONNECTED.</p>
+                <h1 class="hero-title">
+                    VICTOR
+                    <span class="title-last">RIGONATI<span class="title-period">.</span></span>
+                </h1>
+
+                <div class="hero-role">
+                    <span class="role-prompt">&gt;_</span>
+                    <span id="typingText" class="typing-text">Ciência da Computação</span>
+                    <span class="typing-cursor" aria-hidden="true"></span>
+                </div>
+
+                <p class="hero-description">
+                    Tecnologia, dados e curiosidade. Transformando problemas em soluções
+                    através de programação, análise e pensamento lógico.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-accent" href="#about">EXPLORE MEU PERFIL <i class="fas fa-arrow-down"></i></a>
+                    <a class="button button-ghost" href="#contact">CONECTAR <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/rigonat1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/victor-rigonati-barbaresco/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:victorrbarbarescoctt@gmail.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="hero-coordinates" aria-hidden="true">
+                <span>LAT 23° 32' S</span>
+                <span>LONG 46° 38' W</span>
+                <span class="coordinate-rule"></span>
+                <span>BR / SP</span>
+            </div>
+
+            <div class="hero-side-note" aria-hidden="true">
+                <span>OBSERVE</span><b>—</b><span>QUESTION</span><b>—</b><span>CREATE</span>
+            </div>
+
+            <a href="#about" class="hero-scroll" aria-label="Rolar para baixo">
+                <span>SCROLL TO ACCESS</span><i class="fas fa-arrow-down"></i>
+            </a>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="section-topline">
+                <span>01 / IDENTITY</span>
+                <span class="topline-rule"></span>
+                <span>PROFILE DATA</span>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-photo-wrap">
+                    <div class="photo-index">SUBJECT // VR-001</div>
+                    <div class="photo-frame">
+                        <img src="foto-portfolio-jpg.jpeg" alt="Foto de Victor Rigonati Barbaresco">
+                        <span class="photo-crosshair crosshair-one"></span>
+                        <span class="photo-crosshair crosshair-two"></span>
+                        <span class="photo-scan"></span>
                     </div>
-                    <p class="hero-description">
-                        Tecnologia, dados e pensamento analítico para transformar informação em soluções.
-                        Explorando sistemas, desenvolvendo ideias e aprendendo a cada projeto.
+                    <div class="photo-caption"><span class="status-light"></span> IDENTITY VERIFIED <span>BRASIL</span></div>
+                </div>
+
+                <div class="about-copy">
+                    <p class="eyebrow">QUEM ESTÁ POR TRÁS DA TELA?</p>
+                    <h2>Mais que código.<br><span class="accent-text">Ideias em movimento.</span></h2>
+                    <p class="about-lead">
+                        Sou formado em <strong>Gestão da Tecnologia da Informação</strong> e atualmente
+                        curso <strong>Ciência da Computação</strong>.
                     </p>
-                    <div class="hero-buttons">
-                        <a href="#about" class="btn btn-primary"><i class="fas fa-terminal"></i> INICIAR EXPLORAÇÃO</a>
-                        <a href="#contact" class="btn btn-secondary">ESTABELECER CONTATO <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <p>
+                        Tenho interesse em análise de dados, programação, automação e desenvolvimento
+                        de soluções tecnológicas. Gosto de investigar problemas, entender como os
+                        sistemas se conectam e transformar informações em decisões melhores.
+                    </p>
+                    <p>
+                        Estou sempre aprendendo, experimentando novas ferramentas e construindo
+                        projetos que conectam tecnologia e necessidades reais.
+                    </p>
+
+                    <div class="profile-facts">
+                        <div class="fact"><span>LOCALIZAÇÃO</span><strong><i class="fas fa-location-dot"></i> São Paulo, Brasil</strong></div>
+                        <div class="fact"><span>FORMAÇÃO</span><strong><i class="fas fa-graduation-cap"></i> Ciência da Computação</strong></div>
+                        <div class="fact"><span>FOCO</span><strong><i class="fas fa-crosshairs"></i> Data & Technology</strong></div>
+                        <div class="fact"><span>STATUS</span><strong class="fact-online"><i class="fas fa-circle"></i> Aberto a oportunidades</strong></div>
                     </div>
-                    <div class="social-links" aria-label="Redes sociais">
+                </div>
+            </div>
+        </section>
+
+        <section class="skills section" id="skills">
+            <div class="section-topline">
+                <span>02 / TOOLKIT</span>
+                <span class="topline-rule"></span>
+                <span>TECH PROFILE</span>
+            </div>
+
+            <div class="section-heading">
+                <p class="eyebrow">FERRAMENTAS DO OPERADOR</p>
+                <h2>MEU <span class="accent-text">ARSENAL</span></h2>
+                <p>Conhecimentos e tecnologias que fazem parte da minha jornada.</p>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <div class="skill-number">01</div>
+                    <div class="skill-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python</h3>
+                    <span class="skill-category">PROGRAMMING</span>
+                    <div class="skill-level"><span style="width:75%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">02</div>
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h3>SQL / PostgreSQL</h3>
+                    <span class="skill-category">DATABASE</span>
+                    <div class="skill-level"><span style="width:70%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">03</div>
+                    <div class="skill-icon"><i class="fab fa-js"></i></div>
+                    <h3>JavaScript</h3>
+                    <span class="skill-category">DEVELOPMENT</span>
+                    <div class="skill-level"><span style="width:80%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">04</div>
+                    <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                    <h3>HTML5</h3>
+                    <span class="skill-category">FRONT-END</span>
+                    <div class="skill-level"><span style="width:90%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">05</div>
+                    <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                    <h3>CSS3</h3>
+                    <span class="skill-category">FRONT-END</span>
+                    <div class="skill-level"><span style="width:85%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">06</div>
+                    <div class="skill-icon"><i class="fab fa-react"></i></div>
+                    <h3>React</h3>
+                    <span class="skill-category">FRAMEWORK</span>
+                    <div class="skill-level"><span style="width:75%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">07</div>
+                    <div class="skill-icon"><i class="fab fa-node"></i></div>
+                    <h3>Node.js</h3>
+                    <span class="skill-category">BACK-END</span>
+                    <div class="skill-level"><span style="width:70%"></span></div>
+                </article>
+                <article class="skill-card">
+                    <div class="skill-number">08</div>
+                    <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                    <h3>Git</h3>
+                    <span class="skill-category">VERSION CONTROL</span>
+                    <div class="skill-level"><span style="width:65%"></span></div>
+                </article>
+            </div>
+
+            <div class="additional-tools">
+                <span>ALSO IN MY TOOLKIT</span>
+                <div class="tool-pills">
+                    <span><i class="fab fa-r-project"></i> R</span>
+                    <span><i class="fas fa-table"></i> Pandas</span>
+                    <span><i class="fas fa-calculator"></i> NumPy</span>
+                    <span><i class="fas fa-brain"></i> Scikit-learn</span>
+                    <span><i class="fas fa-chart-line"></i> TensorFlow</span>
+                    <span><i class="fas fa-fire"></i> PyTorch</span>
+                    <span><i class="fas fa-chart-bar"></i> Matplotlib</span>
+                    <span><i class="fas fa-chart-pie"></i> Seaborn</span>
+                    <span><i class="fas fa-chart-area"></i> Plotly</span>
+                    <span><i class="fas fa-chart-column"></i> Power BI</span>
+                    <span><i class="fas fa-database"></i> MySQL</span>
+                    <span><i class="fas fa-leaf"></i> MongoDB</span>
+                    <span><i class="fas fa-book"></i> Jupyter</span>
+                    <span><i class="fas fa-layer-group"></i> Keras</span>
+                </div>
+            </div>
+            <p class="skills-note">Barras indicam familiaridade pessoal e não representam certificação ou avaliação técnica formal.</p>
+        </section>
+
+        <section class="contact section" id="contact">
+            <div class="contact-background" aria-hidden="true"></div>
+            <div class="section-topline">
+                <span>03 / CONNECTION</span>
+                <span class="topline-rule"></span>
+                <span>OPEN CHANNEL</span>
+            </div>
+            <div class="contact-content">
+                <div class="contact-copy">
+                    <p class="eyebrow">A REDE ESTÁ ABERTA</p>
+                    <h2>Vamos criar algo<br><span class="accent-text">fora do comum?</span></h2>
+                    <p>Novos projetos, ideias, tecnologia ou oportunidades: estou pronto para uma boa conversa.</p>
+                    <a class="contact-email" href="mailto:victorrbarbarescoctt@gmail.com">victorrbarbarescoctt@gmail.com <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <div class="contact-socials">
                         <a href="https://github.com/rigonat1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         <a href="https://www.linkedin.com/in/victor-rigonati-barbaresco/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="mailto:victorrbarbarescoctt@gmail.com" aria-label="Enviar e-mail"><i class="fas fa-envelope"></i></a>
                     </div>
                 </div>
 
-                <div class="hero-side-panel" aria-label="Informações do sistema">
-                    <div class="panel-topline"><span>NODE_001</span><span>LIVE</span></div>
-                    <div class="radar">
-                        <div class="radar-ring ring-one"></div>
-                        <div class="radar-ring ring-two"></div>
-                        <div class="radar-ring ring-three"></div>
-                        <div class="radar-cross"></div>
-                        <div class="radar-sweep"></div>
-                        <div class="radar-point"></div>
-                        <span class="radar-label label-top">SIGNAL</span>
-                        <span class="radar-label label-bottom">ACTIVE</span>
-                    </div>
-                    <div class="panel-data">
-                        <div><span>USER</span><strong>VICTOR_R</strong></div>
-                        <div><span>LOCATION</span><strong>BR / SP</strong></div>
-                        <div><span>INTEREST</span><strong>DATA + TECH</strong></div>
-                        <div><span>STATUS</span><strong class="green-text">AVAILABLE</strong></div>
-                    </div>
-                    <div class="panel-progress"><span></span></div>
-                    <div class="panel-foot"><span>SECURE CHANNEL</span><span>ENCRYPTED <i class="fas fa-lock"></i></span></div>
-                </div>
-            </div>
-            <div class="hero-bottom-line"><span>OBSERVE</span><span class="line"></span><span>ANALYZE</span><span class="line"></span><span>BUILD</span></div>
-            <a class="scroll-down" href="#about" aria-label="Rolar para a seção Sobre"><i class="fas fa-chevron-down"></i></a>
-        </section>
-
-        <section id="about" class="about section-block">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-index">// 02 — IDENTIDADE</span>
-                    <h2 class="section-title">SOBRE <span class="highlight">MIM</span></h2>
-                    <p class="section-subtitle">POR TRÁS DA INTERFACE, EXISTE CURIOSIDADE.</p>
-                </div>
-
-                <div class="about-content">
-                    <div class="about-image reveal">
-                        <div class="image-frame">
-                            <img src="foto-portfolio-jpg.jpeg" alt="Foto de Victor Rigonati Barbaresco">
-                            <span class="image-corner corner-tl"></span>
-                            <span class="image-corner corner-tr"></span>
-                            <span class="image-corner corner-bl"></span>
-                            <span class="image-corner corner-br"></span>
-                        </div>
-                        <div class="image-label"><span class="status-dot"></span> OPERATOR PROFILE // VERIFIED</div>
-                    </div>
-
-                    <div class="about-text reveal">
-                        <div class="terminal-window">
-                            <div class="terminal-bar">
-                                <div class="terminal-lights"><i></i><i></i><i></i></div>
-                                <span>profile://victor_rigonati</span>
-                                <span class="terminal-lock"><i class="fas fa-lock"></i> SECURE</span>
-                            </div>
-                            <div class="terminal-body">
-                                <p class="terminal-command"><span>victor@system:~$</span> cat about_me.txt</p>
-                                <h3>Desenvolvimento, dados e tecnologia.</h3>
-                                <p>
-                                    Sou formado em <strong>Gestão da Tecnologia da Informação</strong> e atualmente
-                                    estudante de <strong>Ciência da Computação</strong>. Tenho interesse em análise
-                                    de dados, programação, automação e desenvolvimento de soluções tecnológicas.
-                                </p>
-                                <p>
-                                    Gosto de entender como os sistemas funcionam, investigar problemas e transformar
-                                    dados em informações úteis para a tomada de decisão. Estou sempre buscando
-                                    ampliar meus conhecimentos e colocar novas ideias em prática.
-                                </p>
-                                <div class="terminal-command terminal-result"><span>victor@system:~$</span> whoami <b> // curioso, analítico e em constante evolução.</b></div>
-                            </div>
-                        </div>
-
-                        <div class="about-info">
-                            <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><small>LOCALIZAÇÃO</small><span>São Paulo, Brasil</span></div></div>
-                            <div class="info-item"><i class="fas fa-briefcase"></i><div><small>OPORTUNIDADES</small><span>Aberto a oportunidades</span></div></div>
-                            <div class="info-item"><i class="fas fa-graduation-cap"></i><div><small>FORMAÇÃO ATUAL</small><span>Ciência da Computação</span></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="skills section-block">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-index">// 03 — FERRAMENTAS</span>
-                    <h2 class="section-title">ARSENAL <span class="highlight">TECNOLÓGICO</span></h2>
-                    <p class="section-subtitle">TECNOLOGIAS QUE FAZEM PARTE DA MINHA JORNADA.</p>
-                </div>
-
-                <div class="skills-grid">
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-html5"></i></span><span class="skill-tag">01 / WEB</span></div>
-                        <h3>HTML5</h3><div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div><span class="skill-level">90% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-css3-alt"></i></span><span class="skill-tag">02 / WEB</span></div>
-                        <h3>CSS3</h3><div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div><span class="skill-level">85% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-js"></i></span><span class="skill-tag">03 / CODE</span></div>
-                        <h3>JavaScript</h3><div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div><span class="skill-level">80% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-react"></i></span><span class="skill-tag">04 / WEB</span></div>
-                        <h3>React</h3><div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div><span class="skill-level">75% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-node"></i></span><span class="skill-tag">05 / BACKEND</span></div>
-                        <h3>Node.js</h3><div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div><span class="skill-level">70% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-python"></i></span><span class="skill-tag">06 / DATA</span></div>
-                        <h3>Python</h3><div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div><span class="skill-level">75% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fab fa-git-alt"></i></span><span class="skill-tag">07 / VERSION</span></div>
-                        <h3>Git</h3><div class="skill-bar"><div class="skill-progress" data-progress="65"></div></div><span class="skill-level">65% <small>FAMILIARIDADE</small></span>
-                    </div>
-                    <div class="skill-card reveal">
-                        <div class="skill-card-head"><span class="skill-icon"><i class="fas fa-database"></i></span><span class="skill-tag">08 / DATABASE</span></div>
-                        <h3>PostgreSQL</h3><div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div><span class="skill-level">70% <small>FAMILIARIDADE</small></span>
-                    </div>
-                </div>
-                <p class="skills-note"><i class="fas fa-info-circle"></i> Indicadores visuais de familiaridade pessoal, não representam certificação ou avaliação técnica formal.</p>
-            </div>
-        </section>
-
-        <section id="contact" class="contact section-block">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-index">// 04 — CANAL DE COMUNICAÇÃO</span>
-                    <h2 class="section-title">ESTABELECER <span class="highlight">CONTATO</span></h2>
-                    <p class="section-subtitle">CANAL DISPONÍVEL PARA NOVAS CONEXÕES.</p>
-                </div>
-
-                <div class="contact-content">
-                    <div class="contact-info reveal">
-                        <div class="terminal-window">
-                            <div class="terminal-bar">
-                                <div class="terminal-lights"><i></i><i></i><i></i></div>
-                                <span>secure_channel.exe</span>
-                                <span class="terminal-lock"><i class="fas fa-lock"></i> READY</span>
-                            </div>
-                            <div class="terminal-body">
-                                <p class="terminal-command"><span>victor@system:~$</span> connect --profile</p>
-                                <h3>Vamos conversar?</h3>
-                                <p>Estou aberto a trocar conhecimentos, conversar sobre tecnologia e conhecer novas oportunidades e projetos.</p>
-                                <div class="contact-details">
-                                    <div class="contact-item">
-                                        <i class="fas fa-envelope"></i>
-                                        <div><small>E-MAIL</small><a href="mailto:victorrbarbarescoctt@gmail.com">victorrbarbarescoctt@gmail.com</a></div>
-                                    </div>
-                                    <div class="contact-item">
-                                        <i class="fas fa-phone"></i>
-                                        <div><small>TELEFONE</small><a href="tel:+5511992589006">+55 (11) 99258-9006</a></div>
-                                    </div>
-                                    <div class="contact-item">
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        <div><small>LOCALIZAÇÃO</small><span>São Paulo, Brasil</span></div>
-                                    </div>
-                                </div>
-                                <div class="social-links-contact">
-                                    <a href="https://github.com/rigonat1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                                    <a href="https://www.linkedin.com/in/victor-rigonati-barbaresco/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form class="contact-form reveal" id="contactForm">
-                        <div class="form-heading"><span class="status-dot"></span> NOVA TRANSMISSÃO</div>
-                        <label for="contactName">IDENTIFICAÇÃO</label>
-                        <input id="contactName" type="text" name="name" placeholder="Seu nome" autocomplete="name" required>
-                        <label for="contactEmail">ENDEREÇO DE RESPOSTA</label>
-                        <input id="contactEmail" type="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
-                        <label for="contactSubject">ASSUNTO</label>
-                        <input id="contactSubject" type="text" name="subject" placeholder="Sobre o que vamos conversar?" required>
-                        <label for="contactMessage">MENSAGEM</label>
-                        <textarea id="contactMessage" name="message" rows="5" placeholder="Digite sua mensagem..." required></textarea>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> PREPARAR E-MAIL</button>
-                        <p class="form-note">O botão abrirá seu aplicativo de e-mail com a mensagem preenchida.</p>
-                    </form>
-                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-title"><span></span> SEND A TRANSMISSION</div>
+                    <label for="contactName">SEU NOME</label>
+                    <input id="contactName" type="text" name="name" placeholder="Como podemos te chamar?" autocomplete="name" required>
+                    <label for="contactEmail">SEU E-MAIL</label>
+                    <input id="contactEmail" type="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+                    <label for="contactSubject">ASSUNTO</label>
+                    <input id="contactSubject" type="text" name="subject" placeholder="Assunto da mensagem" required>
+                    <label for="contactMessage">MENSAGEM</label>
+                    <textarea id="contactMessage" name="message" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+                    <button type="submit">PREPARAR MENSAGEM <i class="fas fa-arrow-right"></i></button>
+                    <small>Seu aplicativo de e-mail será aberto com a mensagem preenchida.</small>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand"><span class="logo-bracket">&lt;</span>VR<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span></div>
-            <p>© <span id="currentYear">2026</span> VICTOR RIGONATI BARBARESCO // TODOS OS DIREITOS RESERVADOS.</p>
-            <p class="footer-signature">DESENVOLVIDO COM <i class="fas fa-heart"></i> E MUITO CÓDIGO.</p>
-            <span class="footer-status"><span class="status-dot"></span> END OF TRANSMISSION</span>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="footer-brand" href="#home">VR<span>//</span></a>
+            <p>© <span id="currentYear">2026</span> VICTOR RIGONATI BARBARESCO</p>
+            <p class="footer-motto">STAY CURIOUS. STAY CONNECTED.</p>
+            <a class="back-top" href="#home">BACK TO TOP <i class="fas fa-arrow-up"></i></a>
         </div>
     </footer>
-
-    <div class="access-toast" id="accessToast" role="status" aria-live="polite">
-        <i class="fas fa-unlock-alt"></i> ACCESS GRANTED // OPERATOR MODE
-    </div>
 
     <script src="script.js"></script>
 </body>
