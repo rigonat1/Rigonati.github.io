@@ -127,11 +127,18 @@ if (contactForm) {
             'E-mail para resposta: ' + email
         ].join('\n');
 
-        const mailto = 'mailto:victorrbarbarescoctt@gmail.com'
-            + '?subject=' + encodeURIComponent(subject || 'Contato pelo portfólio')
+        const gmailCompose = 'https://mail.google.com/mail/?view=cm&fs=1'
+            + '&to=' + encodeURIComponent('victorrbarbarescoctt@gmail.com')
+            + '&su=' + encodeURIComponent(subject || 'Contato pelo portfólio')
             + '&body=' + encodeURIComponent(body);
 
-        window.location.href = mailto;
+        // Opens Gmail directly in a new tab from the user's submit action.
+        const gmailWindow = window.open(gmailCompose, '_blank');
+        if (gmailWindow) {
+            gmailWindow.opener = null;
+        } else {
+            window.location.href = gmailCompose;
+        }
     });
 }
 
